@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>تخت جمشید | بردیا</title><style>
+:root{
+  --gold:#d9b45b; --gold-2:#f0dca0; --gold-dark:#8c6d21;
+  --lapis:#1b3a6b; --lapis-2:#24478f;
+  --turq:#3fd0c9; --stone:#14110d; --stone-2:#1c1813; --stone-3:#262017;
+  --cream:#f3e9d2; --muted:#a99e86;
+  --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  --line:rgba(217,180,91,.22);
+  --card:rgba(30,25,18,.86);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(27,58,107,.35), transparent 60%),
+    radial-gradient(900px 500px at 0% 100%, rgba(217,180,91,.10), transparent 60%),
+    linear-gradient(160deg,#0f0d0a 0%, #17140f 50%, #100e0b 100%);
+  background-attachment:fixed;
+  color:var(--cream);
+  font-family:"Vazirmatn","IRANSans","Shabnam",Tahoma,"Segoe UI",system-ui,sans-serif;
+  min-height:100vh; font-size:14px; line-height:1.7;
+}
+body.light{
+  background:
+    radial-gradient(1000px 500px at 85% -10%, rgba(36,71,143,.12), transparent 60%),
+    linear-gradient(160deg,#f7f1e3 0%,#efe6d2 100%);
+  color:#2a2418; --card:rgba(255,252,245,.94); --line:rgba(140,109,33,.28); --muted:#6b6152;
+}
+a{color:var(--turq);text-decoration:none}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(217,180,91,.28);border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- طرح تزیینی پارسه ---------- */
+.frieze{height:14px;width:100%;opacity:.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'><path d='M0 13 L6 3 L12 13 L18 3 L24 13 L30 3 L36 13 L40 7' fill='none' stroke='%23d9b45b' stroke-width='1'/></svg>");
+  background-repeat:repeat-x;}
+
+/* ---------- ورود ---------- */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+.login-card .hero{display:block;margin:0 auto 10px}
+.login-title{text-align:center;font-size:19px;font-weight:700;letter-spacing:.4px}
+.login-sub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:18px}
+
+/* ---------- چیدمان ---------- */
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.sidebar{border-inline-end:1px solid var(--line);padding:18px 14px;background:rgba(0,0,0,.22);
+  backdrop-filter:blur(6px);position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.brand h1{font-size:15px;margin:0;letter-spacing:.3px}
+.brand small{display:block;color:var(--muted);font-size:10.5px;font-weight:400}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:16px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:9px 11px;
+  border-radius:10px;color:var(--muted);font-size:13px;transition:.15s;width:100%}
+.nav button:hover{background:rgba(217,180,91,.09);color:var(--cream)}
+.nav button.active{background:linear-gradient(90deg,rgba(217,180,91,.20),rgba(217,180,91,.04));
+  color:var(--gold-2);box-shadow:inset 0 0 0 1px rgba(217,180,91,.25)}
+.nav .sep{height:1px;background:var(--line);margin:10px 4px}
+.main{padding:20px 24px 60px;max-width:1180px}
+
+/* ---------- نوار بالا ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:16px;flex-wrap:wrap}
+.topbar h2{margin:0;font-size:20px;letter-spacing:.3px}
+.topbar .sub{color:var(--muted);font-size:12px;margin-top:2px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* ---------- کارت‌ها ---------- */
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:static;height:auto}
+  .g4,.g3,.g2{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.g4,.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;
+  position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(217,180,91,.5),transparent)}
+.card h3{margin:0 0 10px;font-size:13.5px;color:var(--gold-2);letter-spacing:.3px;
+  display:flex;align-items:center;gap:7px}
+.stat .label{color:var(--muted);font-size:11.5px}
+.stat .value{font-size:22px;font-weight:700;letter-spacing:.5px;margin-top:4px}
+.stat .hint{font-size:11px;color:var(--muted);margin-top:2px}
+.bar{height:6px;border-radius:6px;background:rgba(217,180,91,.14);overflow:hidden;margin-top:9px}
+.bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--turq))}
+
+/* ---------- فرم‌ها ---------- */
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{width:100%;padding:9px 11px;border-radius:10px;
+  background:rgba(0,0,0,.30);border:1px solid var(--line);color:var(--cream);
+  font-family:inherit;font-size:13px;outline:none;transition:.15s}
+body.light input,body.light select,body.light textarea{background:rgba(255,255,255,.75);color:#241f16}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,91,.14)}
+textarea{min-height:96px;resize:vertical;direction:ltr;text-align:left;font-size:12px;line-height:1.6}
+.row{display:grid;gap:10px}
+.row2{grid-template-columns:1fr 1fr}
+.row3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:720px){.row2,.row3{grid-template-columns:1fr}}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 0;border-bottom:1px dashed var(--line)}
+.switch:last-child{border-bottom:0}
+.toggle{width:44px;height:24px;border-radius:24px;background:rgba(255,255,255,.12);
+  position:relative;cursor:pointer;transition:.2s;flex:0 0 auto;border:0}
+.toggle::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;
+  border-radius:50%;background:var(--cream);transition:.2s}
+.toggle.on{background:linear-gradient(90deg,var(--gold),var(--turq))}
+.toggle.on::after{transform:translateX(20px)}
+body[dir="rtl"] .toggle.on::after{transform:translateX(-20px)}
+
+/* ---------- دکمه‌ها ---------- */
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:10px;font-size:12.5px;
+  background:linear-gradient(180deg,rgba(217,180,91,.22),rgba(217,180,91,.08));
+  border:1px solid rgba(217,180,91,.35);color:var(--gold-2);transition:.15s;white-space:nowrap}
+.btn:hover{background:linear-gradient(180deg,rgba(217,180,91,.34),rgba(217,180,91,.14));
+  transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.primary{background:linear-gradient(135deg,var(--gold),#b8912f);color:#1b1508;font-weight:700;border-color:transparent}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn.ghost:hover{color:var(--cream);border-color:var(--gold)}
+.btn.danger{border-color:rgba(248,113,113,.45);color:var(--bad);background:rgba(248,113,113,.10)}
+.btn.sm{padding:5px 9px;font-size:11.5px}
+.btn.block{width:100%;justify-content:center}
+
+/* ---------- جدول ---------- */
+.table-wrap{overflow:auto;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+th,td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:rgba(217,180,91,.07);color:var(--gold-2);font-weight:600;font-size:11.5px;
+  position:sticky;top:0;backdrop-filter:blur(4px)}
+tbody tr:hover{background:rgba(217,180,91,.05)}
+tbody tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10.5px;border:1px solid}
+.pill.ok{color:var(--ok);border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.10)}
+.pill.bad{color:var(--bad);border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.10)}
+.pill.warn{color:var(--warn);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.10)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;direction:ltr}
+.ellipsis{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle}
+
+/* ---------- مودال ---------- */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.66);backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:20px;z-index:60}
+.mask.show{display:flex}
+.modal{width:100%;max-width:520px;max-height:86vh;overflow:auto;background:var(--card);
+  border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal h3{margin:0 0 14px;color:var(--gold-2);font-size:15px}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+
+/* ---------- QR ---------- */
+.qrbox{background:#f7f1e3;padding:14px;border-radius:14px;display:inline-block;line-height:0}
+.qrbox img{width:190px;height:190px;display:block}
+.qrrow{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+
+/* ---------- متفرقه ---------- */
+.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(-50%,80px);
+  background:linear-gradient(135deg,var(--gold),#b8912f);color:#1b1508;padding:10px 20px;
+  border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:.25s;z-index:99;
+  box-shadow:0 12px 34px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.muted{color:var(--muted);font-size:11.5px}
+.hide{display:none !important}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;padding:6px 13px;border-radius:99px;font-size:12px;
+  border:1px solid var(--line);color:var(--muted)}
+.tabs button.active{background:rgba(217,180,91,.18);color:var(--gold-2);border-color:var(--gold)}
+.linkbox{display:flex;gap:8px;align-items:center}
+.linkbox input{flex:1}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.kv:last-child{border-bottom:0}
+.kv b{font-weight:600;direction:ltr}
+.logline{font-size:11.5px;padding:5px 0;border-bottom:1px dashed var(--line);direction:ltr;text-align:left}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:12.5px}
+</style></head><body><div class="login-wrap"><div class="login-card" style="max-width:520px"><svg class="hero" width="228" height="86" viewBox="0 0 228 86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تخت جمشید"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0dca0"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#8c6d21"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#1b3a6b"/></linearGradient></defs><rect x="14" y="72" width="200" height="7" rx="2" fill="url(#g1)"/><rect x="24" y="64" width="180" height="7" rx="2" fill="url(#g1)" opacity=".72"/><rect x="52" y="34" width="11" height="31" fill="url(#g1)"/><rect x="165" y="34" width="11" height="31" fill="url(#g1)"/><rect x="55.5" y="34" width="1.2" height="31" fill="#8c6d21" opacity=".5"/><rect x="168.5" y="34" width="1.2" height="31" fill="#8c6d21" opacity=".5"/><path d="M40 34h35v-4l-9-7 9-7h-35z" fill="url(#g1)"/><path d="M153 34h35v-18h-35l9 7-9 7z" fill="url(#g1)"/><g transform="translate(114 22)"><circle r="7" fill="url(#g1)"/><circle r="3" fill="#14110d" opacity=".45"/><path d="M-7 0c-9-2-18-6-31-12 11 1 20 4 31 9z" fill="url(#g1)" opacity=".95"/><path d="M7 0c9-2 18-6 31-12-11 1-20 4-31 9z" fill="url(#g1)" opacity=".95"/><path d="M-7 2c-8 1-15 4-25 9 9-1 17-3 25-6z" fill="url(#g1)" opacity=".6"/><path d="M7 2c8 1 15 4 25 9-9-1-17-3-25-6z" fill="url(#g1)" opacity=".6"/><path d="M-2 7l-6 11 6-3 6 3z" fill="url(#g1)" opacity=".8"/></g><g opacity=".5" fill="#d9b45b"><rect x="76" y="74" width="9" height="2"/><rect x="90" y="74" width="5" height="2"/><rect x="99" y="74" width="12" height="2"/><rect x="117" y="74" width="7" height="2"/><rect x="128" y="74" width="11" height="2"/><rect x="143" y="74" width="4" height="2"/></g></svg><div class="frieze" style="margin:10px 0 14px"></div><div class="login-title">بردیا</div><div class="login-sub">🔴 سرویس غیرفعال</div><div class="qrrow" style="justify-content:center;margin:16px 0"><div class="qrbox"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNyAzNyIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlFSIj48cGF0aCBkPSJNMiAyaDF2MWgtMXpNMyAyaDF2MWgtMXpNNCAyaDF2MWgtMXpNNSAyaDF2MWgtMXpNNiAyaDF2MWgtMXpNNyAyaDF2MWgtMXpNOCAyaDF2MWgtMXpNMTEgMmgxdjFoLTF6TTE0IDJoMXYxaC0xek0xNSAyaDF2MWgtMXpNMTYgMmgxdjFoLTF6TTE5IDJoMXYxaC0xek0yMCAyaDF2MWgtMXpNMjEgMmgxdjFoLTF6TTIyIDJoMXYxaC0xek0yMyAyaDF2MWgtMXpNMjQgMmgxdjFoLTF6TTI1IDJoMXYxaC0xek0yOCAyaDF2MWgtMXpNMjkgMmgxdjFoLTF6TTMwIDJoMXYxaC0xek0zMSAyaDF2MWgtMXpNMzIgMmgxdjFoLTF6TTMzIDJoMXYxaC0xek0zNCAyaDF2MWgtMXpNMiAzaDF2MWgtMXpNOCAzaDF2MWgtMXpNMTMgM2gxdjFoLTF6TTE0IDNoMXYxaC0xek0xNSAzaDF2MWgtMXpNMTYgM2gxdjFoLTF6TTE3IDNoMXYxaC0xek0xOSAzaDF2MWgtMXpNMjIgM2gxdjFoLTF6TTIzIDNoMXYxaC0xek0yNiAzaDF2MWgtMXpNMjggM2gxdjFoLTF6TTM0IDNoMXYxaC0xek0yIDRoMXYxaC0xek00IDRoMXYxaC0xek01IDRoMXYxaC0xek02IDRoMXYxaC0xek04IDRoMXYxaC0xek0xMCA0aDF2MWgtMXpNMTEgNGgxdjFoLTF6TTE0IDRoMXYxaC0xek0xNSA0aDF2MWgtMXpNMTcgNGgxdjFoLTF6TTE5IDRoMXYxaC0xek0yMCA0aDF2MWgtMXpNMjEgNGgxdjFoLTF6TTIzIDRoMXYxaC0xek0yNCA0aDF2MWgtMXpNMjUgNGgxdjFoLTF6TTI4IDRoMXYxaC0xek0zMCA0aDF2MWgtMXpNMzEgNGgxdjFoLTF6TTMyIDRoMXYxaC0xek0zNCA0aDF2MWgtMXpNMiA1aDF2MWgtMXpNNCA1aDF2MWgtMXpNNSA1aDF2MWgtMXpNNiA1aDF2MWgtMXpNOCA1aDF2MWgtMXpNMTAgNWgxdjFoLTF6TTE2IDVoMXYxaC0xek0xNyA1aDF2MWgtMXpNMTggNWgxdjFoLTF6TTIxIDVoMXYxaC0xek0yNSA1aDF2MWgtMXpNMjggNWgxdjFoLTF6TTMwIDVoMXYxaC0xek0zMSA1aDF2MWgtMXpNMzIgNWgxdjFoLTF6TTM0IDVoMXYxaC0xek0yIDZoMXYxaC0xek00IDZoMXYxaC0xek01IDZoMXYxaC0xek02IDZoMXYxaC0xek04IDZoMXYxaC0xek0xMCA2aDF2MWgtMXpNMTEgNmgxdjFoLTF6TTE3IDZoMXYxaC0xek0xOSA2aDF2MWgtMXpNMjAgNmgxdjFoLTF6TTIzIDZoMXYxaC0xek0yNCA2aDF2MWgtMXpNMjUgNmgxdjFoLTF6TTI2IDZoMXYxaC0xek0yOCA2aDF2MWgtMXpNMzAgNmgxdjFoLTF6TTMxIDZoMXYxaC0xek0zMiA2aDF2MWgtMXpNMzQgNmgxdjFoLTF6TTIgN2gxdjFoLTF6TTggN2gxdjFoLTF6TTEwIDdoMXYxaC0xek0xMSA3aDF2MWgtMXpNMTMgN2gxdjFoLTF6TTE2IDdoMXYxaC0xek0xNyA3aDF2MWgtMXpNMTggN2gxdjFoLTF6TTIwIDdoMXYxaC0xek0yMiA3aDF2MWgtMXpNMjMgN2gxdjFoLTF6TTI0IDdoMXYxaC0xek0yOCA3aDF2MWgtMXpNMzQgN2gxdjFoLTF6TTIgOGgxdjFoLTF6TTMgOGgxdjFoLTF6TTQgOGgxdjFoLTF6TTUgOGgxdjFoLTF6TTYgOGgxdjFoLTF6TTcgOGgxdjFoLTF6TTggOGgxdjFoLTF6TTEwIDhoMXYxaC0xek0xMiA4aDF2MWgtMXpNMTQgOGgxdjFoLTF6TTE2IDhoMXYxaC0xek0xOCA4aDF2MWgtMXpNMjAgOGgxdjFoLTF6TTIyIDhoMXYxaC0xek0yNCA4aDF2MWgtMXpNMjYgOGgxdjFoLTF6TTI4IDhoMXYxaC0xek0yOSA4aDF2MWgtMXpNMzAgOGgxdjFoLTF6TTMxIDhoMXYxaC0xek0zMiA4aDF2MWgtMXpNMzMgOGgxdjFoLTF6TTM0IDhoMXYxaC0xek0xMCA5aDF2MWgtMXpNMTEgOWgxdjFoLTF6TTEyIDloMXYxaC0xek0xMyA5aDF2MWgtMXpNMTYgOWgxdjFoLTF6TTE3IDloMXYxaC0xek0yMCA5aDF2MWgtMXpNMjMgOWgxdjFoLTF6TTIgMTBoMXYxaC0xek00IDEwaDF2MWgtMXpNNSAxMGgxdjFoLTF6TTYgMTBoMXYxaC0xek03IDEwaDF2MWgtMXpNOCAxMGgxdjFoLTF6TTEyIDEwaDF2MWgtMXpNMTMgMTBoMXYxaC0xek0xNSAxMGgxdjFoLTF6TTE2IDEwaDF2MWgtMXpNMTcgMTBoMXYxaC0xek0xOCAxMGgxdjFoLTF6TTE5IDEwaDF2MWgtMXpNMjQgMTBoMXYxaC0xek0yNiAxMGgxdjFoLTF6TTI4IDEwaDF2MWgtMXpNMjkgMTBoMXYxaC0xek0zMCAxMGgxdjFoLTF6TTMxIDEwaDF2MWgtMXpNMzIgMTBoMXYxaC0xek0yIDExaDF2MWgtMXpNMyAxMWgxdjFoLTF6TTQgMTFoMXYxaC0xek02IDExaDF2MWgtMXpNNyAxMWgxdjFoLTF6TTE0IDExaDF2MWgtMXpNMjEgMTFoMXYxaC0xek0yMiAxMWgxdjFoLTF6TTIzIDExaDF2MWgtMXpNMjUgMTFoMXYxaC0xek0yNiAxMWgxdjFoLTF6TTI3IDExaDF2MWgtMXpNMjggMTFoMXYxaC0xek0zMSAxMWgxdjFoLTF6TTMyIDExaDF2MWgtMXpNMzMgMTFoMXYxaC0xek0zNCAxMWgxdjFoLTF6TTMgMTJoMXYxaC0xek00IDEyaDF2MWgtMXpNNyAxMmgxdjFoLTF6TTggMTJoMXYxaC0xek05IDEyaDF2MWgtMXpNMTAgMTJoMXYxaC0xek0xNCAxMmgxdjFoLTF6TTE3IDEyaDF2MWgtMXpNMTggMTJoMXYxaC0xek0yMCAxMmgxdjFoLTF6TTIyIDEyaDF2MWgtMXpNMjYgMTJoMXYxaC0xek0zMCAxMmgxdjFoLTF6TTMyIDEyaDF2MWgtMXpNMiAxM2gxdjFoLTF6TTMgMTNoMXYxaC0xek01IDEzaDF2MWgtMXpNNiAxM2gxdjFoLTF6TTcgMTNoMXYxaC0xek0xMCAxM2gxdjFoLTF6TTExIDEzaDF2MWgtMXpNMTIgMTNoMXYxaC0xek0xNiAxM2gxdjFoLTF6TTE4IDEzaDF2MWgtMXpNMjMgMTNoMXYxaC0xek0yOCAxM2gxdjFoLTF6TTMwIDEzaDF2MWgtMXpNMzEgMTNoMXYxaC0xek0zMiAxM2gxdjFoLTF6TTM0IDEzaDF2MWgtMXpNMiAxNGgxdjFoLTF6TTMgMTRoMXYxaC0xek00IDE0aDF2MWgtMXpNNSAxNGgxdjFoLTF6TTYgMTRoMXYxaC0xek03IDE0aDF2MWgtMXpNOCAxNGgxdjFoLTF6TTkgMTRoMXYxaC0xek0xMSAxNGgxdjFoLTF6TTEyIDE0aDF2MWgtMXpNMTQgMTRoMXYxaC0xek0yMCAxNGgxdjFoLTF6TTIyIDE0aDF2MWgtMXpNMjQgMTRoMXYxaC0xek0yNSAxNGgxdjFoLTF6TTI2IDE0aDF2MWgtMXpNMjcgMTRoMXYxaC0xek0zMCAxNGgxdjFoLTF6TTMxIDE0aDF2MWgtMXpNMzMgMTRoMXYxaC0xek0yIDE1aDF2MWgtMXpNNSAxNWgxdjFoLTF6TTkgMTVoMXYxaC0xek0xMCAxNWgxdjFoLTF6TTEyIDE1aDF2MWgtMXpNMTQgMTVoMXYxaC0xek0xNiAxNWgxdjFoLTF6TTE3IDE1aDF2MWgtMXpNMTggMTVoMXYxaC0xek0yMSAxNWgxdjFoLTF6TTIzIDE1aDF2MWgtMXpNMjUgMTVoMXYxaC0xek0yOCAxNWgxdjFoLTF6TTI5IDE1aDF2MWgtMXpNMzIgMTVoMXYxaC0xek0zMyAxNWgxdjFoLTF6TTM0IDE1aDF2MWgtMXpNMiAxNmgxdjFoLTF6TTMgMTZoMXYxaC0xek00IDE2aDF2MWgtMXpNNSAxNmgxdjFoLTF6TTYgMTZoMXYxaC0xek03IDE2aDF2MWgtMXpNOCAxNmgxdjFoLTF6TTkgMTZoMXYxaC0xek0xMyAxNmgxdjFoLTF6TTE0IDE2aDF2MWgtMXpNMjMgMTZoMXYxaC0xek0yNCAxNmgxdjFoLTF6TTI2IDE2aDF2MWgtMXpNMjkgMTZoMXYxaC0xek0zMSAxNmgxdjFoLTF6TTMzIDE2aDF2MWgtMXpNMiAxN2gxdjFoLTF6TTMgMTdoMXYxaC0xek01IDE3aDF2MWgtMXpNNiAxN2gxdjFoLTF6TTcgMTdoMXYxaC0xek05IDE3aDF2MWgtMXpNMTAgMTdoMXYxaC0xek0xNSAxN2gxdjFoLTF6TTE4IDE3aDF2MWgtMXpNMjAgMTdoMXYxaC0xek0yMyAxN2gxdjFoLTF6TTI0IDE3aDF2MWgtMXpNMjUgMTdoMXYxaC0xek0yNiAxN2gxdjFoLTF6TTI5IDE3aDF2MWgtMXpNMzAgMTdoMXYxaC0xek0zMSAxN2gxdjFoLTF6TTMyIDE3aDF2MWgtMXpNMiAxOGgxdjFoLTF6TTcgMThoMXYxaC0xek04IDE4aDF2MWgtMXpNMTIgMThoMXYxaC0xek0xNCAxOGgxdjFoLTF6TTE1IDE4aDF2MWgtMXpNMTYgMThoMXYxaC0xek0xOSAxOGgxdjFoLTF6TTIwIDE4aDF2MWgtMXpNMjQgMThoMXYxaC0xek0yNiAxOGgxdjFoLTF6TTI3IDE4aDF2MWgtMXpNMjkgMThoMXYxaC0xek0zMCAxOGgxdjFoLTF6TTM0IDE4aDF2MWgtMXpNMiAxOWgxdjFoLTF6TTMgMTloMXYxaC0xek01IDE5aDF2MWgtMXpNNiAxOWgxdjFoLTF6TTEwIDE5aDF2MWgtMXpNMTEgMTloMXYxaC0xek0xNSAxOWgxdjFoLTF6TTE5IDE5aDF2MWgtMXpNMjAgMTloMXYxaC0xek0yMSAxOWgxdjFoLTF6TTIyIDE5aDF2MWgtMXpNMjMgMTloMXYxaC0xek0yNCAxOWgxdjFoLTF6TTI1IDE5aDF2MWgtMXpNMjggMTloMXYxaC0xek0yOSAxOWgxdjFoLTF6TTMxIDE5aDF2MWgtMXpNMzIgMTloMXYxaC0xek0zMyAxOWgxdjFoLTF6TTM0IDE5aDF2MWgtMXpNNCAyMGgxdjFoLTF6TTUgMjBoMXYxaC0xek04IDIwaDF2MWgtMXpNMTAgMjBoMXYxaC0xek0xMyAyMGgxdjFoLTF6TTE3IDIwaDF2MWgtMXpNMTkgMjBoMXYxaC0xek0yNCAyMGgxdjFoLTF6TTMwIDIwaDF2MWgtMXpNMzIgMjBoMXYxaC0xek0yIDIxaDF2MWgtMXpNMyAyMWgxdjFoLTF6TTUgMjFoMXYxaC0xek02IDIxaDF2MWgtMXpNOSAyMWgxdjFoLTF6TTEyIDIxaDF2MWgtMXpNMTQgMjFoMXYxaC0xek0xNiAyMWgxdjFoLTF6TTE5IDIxaDF2MWgtMXpNMjAgMjFoMXYxaC0xek0yMiAyMWgxdjFoLTF6TTIzIDIxaDF2MWgtMXpNMjcgMjFoMXYxaC0xek0yOCAyMWgxdjFoLTF6TTMwIDIxaDF2MWgtMXpNMzEgMjFoMXYxaC0xek0zMiAyMWgxdjFoLTF6TTYgMjJoMXYxaC0xek03IDIyaDF2MWgtMXpNOCAyMmgxdjFoLTF6TTEwIDIyaDF2MWgtMXpNMTEgMjJoMXYxaC0xek0xMyAyMmgxdjFoLTF6TTE0IDIyaDF2MWgtMXpNMTUgMjJoMXYxaC0xek0xNyAyMmgxdjFoLTF6TTE4IDIyaDF2MWgtMXpNMjIgMjJoMXYxaC0xek0yNCAyMmgxdjFoLTF6TTI2IDIyaDF2MWgtMXpNMzAgMjJoMXYxaC0xek0zMSAyMmgxdjFoLTF6TTIgMjNoMXYxaC0xek0zIDIzaDF2MWgtMXpNNSAyM2gxdjFoLTF6TTYgMjNoMXYxaC0xek03IDIzaDF2MWgtMXpNMTAgMjNoMXYxaC0xek0xMSAyM2gxdjFoLTF6TTEyIDIzaDF2MWgtMXpNMTQgMjNoMXYxaC0xek0xNyAyM2gxdjFoLTF6TTE5IDIzaDF2MWgtMXpNMjAgMjNoMXYxaC0xek0yMSAyM2gxdjFoLTF6TTIzIDIzaDF2MWgtMXpNMjUgMjNoMXYxaC0xek0yNyAyM2gxdjFoLTF6TTI4IDIzaDF2MWgtMXpNMjkgMjNoMXYxaC0xek0zMSAyM2gxdjFoLTF6TTMyIDIzaDF2MWgtMXpNMzQgMjNoMXYxaC0xek0yIDI0aDF2MWgtMXpNNCAyNGgxdjFoLTF6TTUgMjRoMXYxaC0xek02IDI0aDF2MWgtMXpNNyAyNGgxdjFoLTF6TTggMjRoMXYxaC0xek05IDI0aDF2MWgtMXpNMTUgMjRoMXYxaC0xek0xNyAyNGgxdjFoLTF6TTE4IDI0aDF2MWgtMXpNMTkgMjRoMXYxaC0xek0zMSAyNGgxdjFoLTF6TTMyIDI0aDF2MWgtMXpNMzMgMjRoMXYxaC0xek0yIDI1aDF2MWgtMXpNMTEgMjVoMXYxaC0xek0xNCAyNWgxdjFoLTF6TTE3IDI1aDF2MWgtMXpNMjMgMjVoMXYxaC0xek0yNCAyNWgxdjFoLTF6TTI3IDI1aDF2MWgtMXpNMzIgMjVoMXYxaC0xek0yIDI2aDF2MWgtMXpNNSAyNmgxdjFoLTF6TTYgMjZoMXYxaC0xek04IDI2aDF2MWgtMXpNMTAgMjZoMXYxaC0xek0xMSAyNmgxdjFoLTF6TTEyIDI2aDF2MWgtMXpNMTYgMjZoMXYxaC0xek0xNyAyNmgxdjFoLTF6TTE5IDI2aDF2MWgtMXpNMjEgMjZoMXYxaC0xek0yMiAyNmgxdjFoLTF6TTI0IDI2aDF2MWgtMXpNMjYgMjZoMXYxaC0xek0yNyAyNmgxdjFoLTF6TTI4IDI2aDF2MWgtMXpNMjkgMjZoMXYxaC0xek0zMCAyNmgxdjFoLTF6TTMxIDI2aDF2MWgtMXpNMzMgMjZoMXYxaC0xek0xMCAyN2gxdjFoLTF6TTEyIDI3aDF2MWgtMXpNMTMgMjdoMXYxaC0xek0xNCAyN2gxdjFoLTF6TTE1IDI3aDF2MWgtMXpNMTYgMjdoMXYxaC0xek0xOCAyN2gxdjFoLTF6TTIxIDI3aDF2MWgtMXpNMjIgMjdoMXYxaC0xek0yMyAyN2gxdjFoLTF6TTI0IDI3aDF2MWgtMXpNMjYgMjdoMXYxaC0xek0zMCAyN2gxdjFoLTF6TTMyIDI3aDF2MWgtMXpNMzMgMjdoMXYxaC0xek0zNCAyN2gxdjFoLTF6TTIgMjhoMXYxaC0xek0zIDI4aDF2MWgtMXpNNCAyOGgxdjFoLTF6TTUgMjhoMXYxaC0xek02IDI4aDF2MWgtMXpNNyAyOGgxdjFoLTF6TTggMjhoMXYxaC0xek0xMSAyOGgxdjFoLTF6TTEyIDI4aDF2MWgtMXpNMTcgMjhoMXYxaC0xek0xOCAyOGgxdjFoLTF6TTIwIDI4aDF2MWgtMXpNMjIgMjhoMXYxaC0xek0yMyAyOGgxdjFoLTF6TTI1IDI4aDF2MWgtMXpNMjYgMjhoMXYxaC0xek0yOCAyOGgxdjFoLTF6TTMwIDI4aDF2MWgtMXpNMzIgMjhoMXYxaC0xek0yIDI5aDF2MWgtMXpNOCAyOWgxdjFoLTF6TTEwIDI5aDF2MWgtMXpNMTEgMjloMXYxaC0xek0xMiAyOWgxdjFoLTF6TTEzIDI5aDF2MWgtMXpNMTYgMjloMXYxaC0xek0xNyAyOWgxdjFoLTF6TTE4IDI5aDF2MWgtMXpNMjEgMjloMXYxaC0xek0yMiAyOWgxdjFoLTF6TTIzIDI5aDF2MWgtMXpNMjQgMjloMXYxaC0xek0yNSAyOWgxdjFoLTF6TTI2IDI5aDF2MWgtMXpNMzAgMjloMXYxaC0xek0zMiAyOWgxdjFoLTF6TTMzIDI5aDF2MWgtMXpNMiAzMGgxdjFoLTF6TTQgMzBoMXYxaC0xek01IDMwaDF2MWgtMXpNNiAzMGgxdjFoLTF6TTggMzBoMXYxaC0xek0xMCAzMGgxdjFoLTF6TTEyIDMwaDF2MWgtMXpNMTQgMzBoMXYxaC0xek0xNyAzMGgxdjFoLTF6TTIwIDMwaDF2MWgtMXpNMjEgMzBoMXYxaC0xek0yMiAzMGgxdjFoLTF6TTI0IDMwaDF2MWgtMXpNMjYgMzBoMXYxaC0xek0yNyAzMGgxdjFoLTF6TTI4IDMwaDF2MWgtMXpNMjkgMzBoMXYxaC0xek0zMCAzMGgxdjFoLTF6TTMxIDMwaDF2MWgtMXpNMiAzMWgxdjFoLTF6TTQgMzFoMXYxaC0xek01IDMxaDF2MWgtMXpNNiAzMWgxdjFoLTF6TTggMzFoMXYxaC0xek0xMCAzMWgxdjFoLTF6TTExIDMxaDF2MWgtMXpNMTIgMzFoMXYxaC0xek0xNCAzMWgxdjFoLTF6TTE1IDMxaDF2MWgtMXpNMTYgMzFoMXYxaC0xek0xNyAzMWgxdjFoLTF6TTE4IDMxaDF2MWgtMXpNMjEgMzFoMXYxaC0xek0yMyAzMWgxdjFoLTF6TTI3IDMxaDF2MWgtMXpNMjkgMzFoMXYxaC0xek0zMCAzMWgxdjFoLTF6TTMxIDMxaDF2MWgtMXpNMzIgMzFoMXYxaC0xek0zMyAzMWgxdjFoLTF6TTM0IDMxaDF2MWgtMXpNMiAzMmgxdjFoLTF6TTQgMzJoMXYxaC0xek01IDMyaDF2MWgtMXpNNiAzMmgxdjFoLTF6TTggMzJoMXYxaC0xek0xMCAzMmgxdjFoLTF6TTExIDMyaDF2MWgtMXpNMTUgMzJoMXYxaC0xek0xOSAzMmgxdjFoLTF6TTIwIDMyaDF2MWgtMXpNMjIgMzJoMXYxaC0xek0yMyAzMmgxdjFoLTF6TTI0IDMyaDF2MWgtMXpNMjUgMzJoMXYxaC0xek0yOCAzMmgxdjFoLTF6TTI5IDMyaDF2MWgtMXpNMzEgMzJoMXYxaC0xek0zMiAzMmgxdjFoLTF6TTIgMzNoMXYxaC0xek04IDMzaDF2MWgtMXpNMTIgMzNoMXYxaC0xek0xNSAzM2gxdjFoLTF6TTE2IDMzaDF2MWgtMXpNMTggMzNoMXYxaC0xek0yMiAzM2gxdjFoLTF6TTIzIDMzaDF2MWgtMXpNMjcgMzNoMXYxaC0xek0yOSAzM2gxdjFoLTF6TTMwIDMzaDF2MWgtMXpNMzEgMzNoMXYxaC0xek0zMiAzM2gxdjFoLTF6TTIgMzRoMXYxaC0xek0zIDM0aDF2MWgtMXpNNCAzNGgxdjFoLTF6TTUgMzRoMXYxaC0xek02IDM0aDF2MWgtMXpNNyAzNGgxdjFoLTF6TTggMzRoMXYxaC0xek0xMCAzNGgxdjFoLTF6TTExIDM0aDF2MWgtMXpNMTQgMzRoMXYxaC0xek0xNiAzNGgxdjFoLTF6TTE4IDM0aDF2MWgtMXpNMTkgMzRoMXYxaC0xek0yNSAzNGgxdjFoLTF6TTI2IDM0aDF2MWgtMXpNMjggMzRoMXYxaC0xek0yOSAzNGgxdjFoLTF6TTMwIDM0aDF2MWgtMXpNMzMgMzRoMXYxaC0xeiIgZmlsbD0iIzFiMTIwNyIvPjwvc3ZnPg==" alt="QR"></div><div style="flex:1;min-width:200px"><div class="kv"><span>مصرف</span><b>3.1 GB</b></div><div class="kv"><span>سهمیه</span><b>20 GB</b></div><div class="kv"><span>باقیمانده</span><b>16.9 GB</b></div><div class="kv"><span>انقضا</span><b>2026/08/28 (-2 روز)</b></div><div class="bar" style="margin-top:10px"><i style="width:15%"></i></div><div class="muted" style="margin-top:6px">تعداد نودها: 8</div></div></div><div class="linkbox"><input id="sub" class="mono" readonly value="https://takht-e-jamshid.example.workers.dev/takht/sub/05a063e5e82c6ebe12fae801"><button class="btn sm" onclick="var e=document.getElementById('sub');e.select();navigator.clipboard.writeText(e.value)">کپی</button></div><div class="tabs" style="justify-content:center;margin-top:14px"><a class="btn sm ghost" href="https://takht-e-jamshid.example.workers.dev/takht/sub/05a063e5e82c6ebe12fae801">Base64</a><a class="btn sm ghost" href="https://takht-e-jamshid.example.workers.dev/takht/sub/05a063e5e82c6ebe12fae801?format=clash">Clash</a><a class="btn sm ghost" href="https://takht-e-jamshid.example.workers.dev/takht/sub/05a063e5e82c6ebe12fae801?format=singbox">Sing-box</a></div></div></div></body></html>
